@@ -26,7 +26,7 @@ public static class Level1Builder
         if (existing.IsValid() && existing.isLoaded) EditorSceneManager.CloseScene(existing, true);
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
         UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
-        _nunito = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/BeVietnamPro-ExtraBold.ttf");
+        _nunito = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Nunito-Black.ttf");
         _rammetto = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/PaytoneOne-Regular.ttf");
         _display = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/RammettoOne-Regular.ttf");
         _spray = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/RubikSprayPaint-Regular.ttf");
@@ -149,7 +149,7 @@ public static class Level1Builder
         canvas.sortingOrder = 10;
         var scaler = canvasGo.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(W, H);
+        scaler.referenceResolution = new Vector2(1825, 838);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
         scaler.matchWidthOrHeight = 1f;
         var hudRoot = (RectTransform)canvasGo.transform;
@@ -218,7 +218,7 @@ public static class Level1Builder
         toast.anchorMin = toast.anchorMax = new Vector2(0.5f, 1f);
         toast.anchoredPosition = new Vector2(0, -170);
         ctrl.toast = toast.gameObject;
-        ctrl.toastText = Label(toast, "Text", "", 30, _nunito, Color.white, Vector2.zero, new Vector2(500, 70));
+        ctrl.toastText = Label(toast, "Text", "", 30, _nunito, Color.white, Vector2.zero, new Vector2(500, 70)); ctrl.toastText.resizeTextForBestFit = true; ctrl.toastText.resizeTextMinSize = 20; ctrl.toastText.resizeTextMaxSize = 30;
 
         // Popups
         ctrl.winPopup = WinScreenUI(hudRoot, ctrl);
@@ -243,7 +243,7 @@ public static class Level1Builder
 
     public static void InitFonts()
     {
-        _nunito = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/BeVietnamPro-ExtraBold.ttf");
+        _nunito = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Nunito-Black.ttf");
         _rammetto = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/PaytoneOne-Regular.ttf");
         _display = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/RammettoOne-Regular.ttf");
         _spray = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/RubikSprayPaint-Regular.ttf");

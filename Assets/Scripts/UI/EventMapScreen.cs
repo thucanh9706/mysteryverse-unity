@@ -39,7 +39,10 @@ public class EventMapScreen : MonoBehaviour
     /// <summary>Hiện bản đồ event cho màn vừa thắng (theo scene đang mở), bấm để đi tiếp.</summary>
     public static void ShowAfterWin(Action onClose)
     {
-        int level = LevelFromScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+        string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        // chỉ màn event (LevelE<số>) mới hiện bản đồ event; màn thường (Level1, Level3...) đi tiếp luôn
+        if (!sceneName.StartsWith("LevelE")) { onClose?.Invoke(); return; }
+        int level = LevelFromScene(sceneName);
         if (level < 1 || level > Nodes.Length) { onClose?.Invoke(); return; }   // màn ngoài event: đi tiếp luôn
         Show(level, onClose);
     }
@@ -140,7 +143,8 @@ public class EventMapScreen : MonoBehaviour
         canvas.sortingOrder = 1000;   // trên mọi popup
         var scaler = gameObject.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1825, 1027);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        scaler.referenceResolution = new Vector2(1825, 838);
         scaler.matchWidthOrHeight = 0.5f;
         gameObject.AddComponent<GraphicRaycaster>();
         _group = gameObject.AddComponent<CanvasGroup>();

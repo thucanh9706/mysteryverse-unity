@@ -36,7 +36,9 @@ public class ProfileHud : MonoBehaviour
     public void Apply()
     {
         if (nameText != null) nameText.text = PlayerName;
-        if (playLevelText != null) playLevelText.text = "LEVEL " + Level;
+        // Play hiển thị màn chơi tiếp theo, không dùng cấp tài khoản ở profile (vd Lv. 97).
+        // Chỉ đổi nội dung chữ để giữ nguyên font, cỡ chữ và căn chỉnh trong scene.
+        if (playLevelText != null) playLevelText.text = "LEVEL " + LevelLauncher.CurrentLevel;
         // chỉ thay ảnh khi người chơi đã chọn (giữ ảnh gốc của HUD cho lần đầu)
         if (avatar != null && avatars != null && avatars.Length > 0 && PlayerPrefs.HasKey(AvatarKey))
             avatar.sprite = avatars[AvatarIndex];

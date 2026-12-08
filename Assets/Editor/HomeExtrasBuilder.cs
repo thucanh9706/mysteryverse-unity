@@ -41,8 +41,16 @@ public static class HomeExtrasBuilder
 
         // ---- Event: ảnh frame 1866x838 (tràn 7px bên trái như Figma) ----
         var ev = Root(layer, "EventPopup", out var ec);
-        BuildEventLayers(ec);   // từng lớp theo Figma: hộp quà phập phồng, nhân vật cử động
-        var close = Img(ec, "BtnClose", ART + "Settings/btn_close.png", 1716f, -6f, 110f, 115f);
+        // phủ kín màn hình: khung con "Fit" phóng to giữ tỉ lệ (popup vẫn có hiệu ứng mở); nút X neo góc phải trên màn hình
+        var fit = new GameObject("Fit", typeof(RectTransform)).GetComponent<RectTransform>();
+        fit.SetParent(ec, false);
+        var cover = fit.gameObject.AddComponent<UIFitCover>();
+        cover.designSize = new Vector2(FW, FH);
+        cover.reference = (RectTransform)ev.transform;
+        BuildEventLayers(fit);
+        var close = Img((RectTransform)ev.transform, "BtnClose", ART + "Settings/btn_close.png", 0f, 0f, 110f, 115f);
+        close.rectTransform.anchorMin = close.rectTransform.anchorMax = new Vector2(1f, 1f);
+        close.rectTransform.pivot = new Vector2(1f, 1f); close.rectTransform.anchoredPosition = new Vector2(-28f, -22f);
         var cb = close.gameObject.AddComponent<Button>();
         cb.targetGraphic = close;
         UnityEventTools.AddPersistentListener(cb.onClick, ev.Close);

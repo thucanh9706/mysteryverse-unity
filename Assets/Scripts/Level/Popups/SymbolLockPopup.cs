@@ -13,7 +13,9 @@ public class SymbolLockPopup : MonoBehaviour
     static readonly string[] Names = { "bell", "star", "candy" };
     const float PW = 769f, PH = 769f;
     static readonly Vector2[] BtnCenter = { new Vector2(196, 482), new Vector2(386, 482), new Vector2(576, 482) };
-    static readonly Vector2[] SlotCenter = { new Vector2(298, 616), new Vector2(377, 616), new Vector2(456, 616) };
+    // hàng biểu tượng nhỏ (Figma image 735-737, 54px): hiện hình đã bấm theo thứ tự
+    static readonly Vector2[] SlotCenter = { new Vector2(296, 617), new Vector2(376.5f, 617), new Vector2(456.5f, 617) };
+    static readonly string[] SmallArt = { "E7/sym_bell", "E7/sym_star", "E7/sym_candy" };
 
     int[] _code;
     readonly System.Collections.Generic.List<int> _input = new System.Collections.Generic.List<int>();
@@ -59,9 +61,11 @@ public class SymbolLockPopup : MonoBehaviour
         {
             int k = i;
             var c = BtnCenter[i];
-            _icons[i] = PopupKit.Crop(tex, c.x - 74, c.y - 74, 148, 148, PW, PH);
+            var st = Resources.Load<Texture2D>(SmallArt[i]);
+            _icons[i] = st != null ? Sprite.Create(st, new Rect(0, 0, st.width, st.height), new Vector2(0.5f, 0.5f), 100f)
+                                   : PopupKit.Crop(tex, c.x - 74, c.y - 74, 148, 148, PW, PH);
             // nút: ảnh nút cắt ra đè lên đúng chỗ để nhún được khi bấm
-            var img = PopupKit.Img(_panel, "btn_" + Names[i], PopupKit.Crop(tex, c.x - 92, c.y - 92, 184, 184, PW, PH), c.x - 92, c.y - 92, 184, 184);
+            var img = Img(_panel, "btn_" + Names[i], PopupKit.Crop(tex, c.x - 92, c.y - 92, 184, 184, PW, PH), c.x - 92, c.y - 92, 184, 184);
             var b = img.gameObject.AddComponent<Button>();
             b.transition = Selectable.Transition.None;
             b.onClick.AddListener(() => Press(k));
@@ -72,21 +76,26 @@ public class SymbolLockPopup : MonoBehaviour
         for (int i = 0; i < _code.Length && i < SlotCenter.Length; i++)
         {
             var c = SlotCenter[i];
-            // Hàng biểu tượng nhỏ trong Figma là chú giải ba hình trên khoá.
-            var clue = PopupKit.Crop(tex, BtnCenter[i].x - 36, BtnCenter[i].y - 36, 72, 72, PW, PH);
-            var clueImg = PopupKit.Img(_panel, "clue_" + Names[i], clue, c.x - 24, c.y - 24, 48, 48);
-            clueImg.raycastTarget = false;
-            var s = PopupKit.Img(_panel, "slot_" + i, null, c.x - 28, c.y - 28, 56, 56);
+            var s = Img(_panel, "slot_" + i, null, c.x - 27, c.y - 27, 54, 54);
             s.preserveAspect = true;
             s.raycastTarget = false;
             s.enabled = false;
             _slots[i] = s;
         }
 
-        PopupKit.Hit(_panel, "btn_hint", 562, 569, 124, 124, Hint);
+        var hint = PopupKit.Hit(_panel, "btn_hint", 562, 569, 124, 124, Hint);
+        PopupKit.Place((RectTransform)hint.transform, 562, 569, 124, 124, PW, PH);
 
         StartCoroutine(PopupKit.Pop(_panel, 0.95f));
         return true;
+    }
+
+    // toạ độ theo khung bảng 769x769 (PopupKit mặc định 1230x820 làm lệch nút / ô / vùng bấm)
+    static Image Img(Transform parent, string name, Sprite sp, float x, float y, float w, float h)
+    {
+        var img = PopupKit.NewImage(name, parent, sp);
+        PopupKit.Place(img.rectTransform, x, y, w, h, PW, PH);
+        return img;
     }
 
     void Press(int i)

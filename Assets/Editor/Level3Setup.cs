@@ -70,7 +70,7 @@ public static class Level3Setup
         data.rewardCoins = 35;
         data.figmaFileKey = "5upArCXJAzTdmHb7Nu0BSt";
         data.figmaFrameIds = new[] { "2428:2631" };
-        data.introLine = "Nửa đêm rồi mà hộp nhạc trên kệ cứ tự kêu… phòng này có ma à?";
+        data.introLine = "It's midnight, but the music box on the shelf keeps playing by itself… is this room haunted?";
         data.introPointAt = "";
 
         // 1. Ảnh → sprite + vật trong cảnh
@@ -90,10 +90,10 @@ public static class Level3Setup
         // 2. Đồ trong túi
         data.items = new List<LevelItemDef>
         {
-            Item("net", "vợt", "obj_net", "Vợt dài, khều được đồ trên cao."),
-            Item("scissors", "kéo", "obj_scissors", "Kéo cắt được dây."),
-            Item("cheese", "phô mai", "obj_cheese", "Ai mà thích phô mai nhỉ?"),
-            Item("wind_key", "chìa lên dây cót", "obj_wind_key", "Chìa này để lên dây cót cho hộp nhạc."),
+            Item("net", "net", "obj_net", "A long net that can reach high things."),
+            Item("scissors", "scissors", "obj_scissors", "Scissors can cut string."),
+            Item("cheese", "cheese", "obj_cheese", "I wonder who loves cheese?"),
+            Item("wind_key", "winding key", "obj_wind_key", "This key winds up the music box."),
         };
         data.recipes = new List<LevelRecipeDef>();
 
@@ -102,22 +102,22 @@ public static class Level3Setup
         {
             // Hộp nhạc
             Rule("box_high", LevelTrigger.Tap, "music_box", null, null, new[] { "box_down" }, false,
-                A(LevelActionType.Shake, "music_box"), A(LevelActionType.Say, null, "Cao quá, với không tới…")),
+                A(LevelActionType.Sound, null, "wrong"), A(LevelActionType.Shake, "music_box"), A(LevelActionType.Say, null, "It's too high to reach…")),
             Rule("code", LevelTrigger.Tap, "music_box", null, new[] { "box_down" }, new[] { "code_ok", "mouse_free" }, false,
                 A(LevelActionType.CodeLock, null, Code),
-                A(LevelActionType.SetFlag, null, "code_ok"),
+                A(LevelActionType.SetFlag, null, "code_ok"), A(LevelActionType.Sound, null, "reward"),
                 A(LevelActionType.Hide, "music_box"), A(LevelActionType.Show, "music_open_mouse"),
                 A(LevelActionType.PopIn, "music_open_mouse"),
-                A(LevelActionType.Say, null, "Ra là một chú chuột bị kẹt đuôi vào bánh răng!")),
+                A(LevelActionType.Say, null, "It's a little mouse with its tail stuck in the gears!")),
             Rule("code_auto", LevelTrigger.Tap, "__booster", null, new[] { "box_down" }, new[] { "code_ok" }, true,
-                A(LevelActionType.SetFlag, null, "code_ok"),
+                A(LevelActionType.SetFlag, null, "code_ok"), A(LevelActionType.Sound, null, "reward"),
                 A(LevelActionType.Hide, "music_box"), A(LevelActionType.Show, "music_open_mouse"),
                 A(LevelActionType.PopIn, "music_open_mouse"),
-                A(LevelActionType.Say, null, "Mã là " + Code + ". Ra là chú chuột bị kẹt đuôi!")),
+                A(LevelActionType.Say, null, "The code is " + Code + ". It's a mouse with its tail stuck!")),
             Rule("box_wind_hint", LevelTrigger.Tap, "music_box", null, new[] { "mouse_free" }, null, false,
-                A(LevelActionType.Shake, "music_box"), A(LevelActionType.Say, null, "Hộp nhạc cần lên dây cót…")),
+                A(LevelActionType.Sound, null, "wrong"), A(LevelActionType.Shake, "music_box"), A(LevelActionType.Say, null, "The music box needs winding…")),
             Rule("mouse_stuck", LevelTrigger.Tap, "music_open_mouse", null, null, null, false,
-                A(LevelActionType.Shake, "music_open_mouse"), A(LevelActionType.Say, null, "Kéo mạnh thì đau chuột mất. Dụ nó ra thử?")),
+                A(LevelActionType.Sound, null, "wrong"), A(LevelActionType.Shake, "music_open_mouse"), A(LevelActionType.Say, null, "Pulling would hurt the mouse. Maybe lure it out?")),
 
             // Chăn → vợt → khều hộp nhạc
             Rule("blanket", LevelTrigger.Tap, "blanket", null, null, null, true,
@@ -126,14 +126,14 @@ public static class Level3Setup
             Rule("net", LevelTrigger.Tap, "net", null, new[] { "rule_blanket" }, null, true,
                 A(LevelActionType.Collect, "net", "net")),
             Rule("use_net", LevelTrigger.Use, "music_box", "net", null, null, true,
-                A(LevelActionType.MoveBy, "music_open_mouse", BoxDown, 0.01f),
+                A(LevelActionType.Sound, null, "pickup"), A(LevelActionType.MoveBy, "music_open_mouse", BoxDown, 0.01f),
                 A(LevelActionType.MoveBy, "music_box", BoxDown, 0.6f),
                 A(LevelActionType.SetFlag, null, "box_down"),
-                A(LevelActionType.Say, null, "Xuống rồi! Nhưng hộp nhạc có khoá số…")),
+                A(LevelActionType.Say, null, "Got it down! But the music box has a code lock…")),
 
             // Hộp cơm → kéo → phô mai
             Rule("lunch_tap", LevelTrigger.Tap, "lunch_box", null, null, null, false,
-                A(LevelActionType.Shake, "lunch_box"), A(LevelActionType.Say, null, "Dây chun quấn chặt quá.")),
+                A(LevelActionType.Sound, null, "wrong"), A(LevelActionType.Shake, "lunch_box"), A(LevelActionType.Say, null, "The rubber band is wrapped too tight.")),
             Rule("scissors", LevelTrigger.Tap, "scissors", null, null, null, true,
                 A(LevelActionType.Collect, "scissors", "scissors")),
             Rule("cut", LevelTrigger.Use, "lunch_box", "scissors", null, null, true,
@@ -144,10 +144,10 @@ public static class Level3Setup
                 A(LevelActionType.Hide, "lunch_open_cheese"), A(LevelActionType.Show, "lunch_open_empty"),
                 A(LevelActionType.Show, "cheese"), A(LevelActionType.Collect, "cheese", "cheese")),
             Rule("feed", LevelTrigger.Use, "music_open_mouse", "cheese", null, null, true,
-                A(LevelActionType.Hide, "music_open_mouse"), A(LevelActionType.Show, "music_box"),
+                A(LevelActionType.Sound, null, "reward"), A(LevelActionType.Hide, "music_open_mouse"), A(LevelActionType.Show, "music_box"),
                 A(LevelActionType.Show, "mouse"), A(LevelActionType.PopIn, "mouse"),
                 A(LevelActionType.SetFlag, null, "mouse_free"),
-                A(LevelActionType.Say, null, "Chuột chui ra rồi! Ma chính là nó.")),
+                A(LevelActionType.Say, null, "The mouse came out! So it was the ghost.")),
 
             // Ngăn kéo → giấy → chìa cót
             Rule("drawer", LevelTrigger.Tap, "drawer_closed", null, null, null, true,
@@ -156,11 +156,11 @@ public static class Level3Setup
                 A(LevelActionType.Show, "drawer_open"), A(LevelActionType.Show, "wind_key"),
                 A(LevelActionType.Show, "paper_stack")),
             Rule("paper", LevelTrigger.Tap, "paper_stack", null, null, null, true,
-                A(LevelActionType.MoveBy, "paper_stack", "75,0", 0.3f), A(LevelActionType.Lock, "paper_stack")),
+                A(LevelActionType.Sound, null, "pickup"), A(LevelActionType.MoveBy, "paper_stack", "75,0", 0.3f), A(LevelActionType.Lock, "paper_stack")),
             Rule("key", LevelTrigger.Tap, "wind_key", null, new[] { "rule_paper" }, null, true,
                 A(LevelActionType.Collect, "wind_key", "wind_key")),
             Rule("wind", LevelTrigger.Use, "music_box", "wind_key", new[] { "mouse_free" }, null, true,
-                A(LevelActionType.Say, null, "Lên dây cót xong, hộp nhạc chạy êm. Hết ma rồi!"),
+                A(LevelActionType.Say, null, "All wound up, the music box plays smoothly. No more ghost!"),
                 A(LevelActionType.Celebrate, null), A(LevelActionType.Wait, null, null, 1.2f),
                 A(LevelActionType.Win, null)),
         };
@@ -171,23 +171,24 @@ public static class Level3Setup
         // 4. Bước (gợi ý khi chạm thám tử + booster "thêm 1 bước")
         data.steps = new List<LevelStepDef>
         {
-            Step("Lật chăn", "rule_blanket", "Trên giường bừa quá, dưới chăn có gì không?", "blanket"),
-            Step("Lấy vợt", "got_net", "Cái vợt kia dùng được đấy.", "net"),
-            Step("Khều hộp nhạc", "box_down", "Dùng vợt khều hộp nhạc trên kệ xuống.", "use_net"),
-            Step("Mở khoá số", "code_ok", "Bức tranh ma trên tường có gợi ý mã số.", "code_auto"),
-            Step("Lấy kéo", "got_scissors", "Ống bút trên bàn có cái kéo.", "scissors"),
-            Step("Cắt dây chun", "rule_cut", "Cắt dây chun hộp cơm ra.", "cut"),
-            Step("Lấy phô mai", "got_cheese", "Trong hộp cơm có đồ ăn.", "take_cheese"),
-            Step("Dụ chuột", "mouse_free", "Chuột thích phô mai lắm.", "feed"),
-            Step("Mở ngăn kéo", "rule_drawer", "Ngăn kéo bàn học chưa mở.", "drawer"),
-            Step("Dời giấy", "rule_paper", "Dưới chồng giấy có gì đó.", "paper"),
-            Step("Lấy chìa cót", "got_wind_key", "Chìa nhỏ trong ngăn kéo.", "key"),
-            Step("Lên dây cót", "", "Lên dây cót cho hộp nhạc.", "wind"),
+            Step("Lift the blanket", "rule_blanket", "The bed is so messy. Anything under the blanket?", "blanket"),
+            Step("Take the net", "got_net", "That net could be useful.", "net"),
+            Step("Knock down the music box", "box_down", "Use the net to knock the music box off the shelf.", "use_net"),
+            Step("Unlock the code", "code_ok", "The ghost painting on the wall hints at the code.", "code_auto"),
+            Step("Take the scissors", "got_scissors", "There are scissors in the pencil cup on the desk.", "scissors"),
+            Step("Cut the rubber band", "rule_cut", "Cut the rubber band off the lunch box.", "cut"),
+            Step("Take the cheese", "got_cheese", "There's food in the lunch box.", "take_cheese"),
+            Step("Lure the mouse", "mouse_free", "Mice love cheese.", "feed"),
+            Step("Open the drawer", "rule_drawer", "The desk drawer hasn't been opened yet.", "drawer"),
+            Step("Move the papers", "rule_paper", "Something is under the stack of papers.", "paper"),
+            Step("Take the winding key", "got_wind_key", "A small key in the drawer.", "key"),
+            Step("Wind it up", "", "Wind up the music box.", "wind"),
         };
 
         EditorUtility.SetDirty(data);
         AssetDatabase.SaveAssets();
         FigmaLevelImporter.BuildScene(data);
+        SetWinStamp();
         Debug.Log("[Level3] Xong: " + DataPath + " + Assets/Scenes/Level3.unity");
     }
 
@@ -210,4 +211,21 @@ public static class Level3Setup
 
     static LevelStepDef Step(string name, string flag, string hint, params string[] rules) =>
         new LevelStepDef { name = name, doneFlag = flag, hint = hint, autoRules = rules };
+
+    // màn thắng Level 3: tem con chuột trong hộp nhạc (giống tem LV3 trong Collection), không thưởng nhân vật
+    static void SetWinStamp()
+    {
+        var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Level3.unity");
+        var ws = UnityEngine.Object.FindAnyObjectByType<WinScreen>(FindObjectsInactive.Include);
+        var st = ws ? ws.transform.Find("Content/Stamp") : null;
+        if (st != null)
+        {
+            var img = st.GetComponent<UnityEngine.UI.Image>();
+            img.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Popups/Collection/Stamps2/stamp_lv3.png");
+            img.preserveAspect = true;
+            EditorUtility.SetDirty(img);
+        }
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+        UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+    }
 }

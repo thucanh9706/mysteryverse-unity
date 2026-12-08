@@ -86,7 +86,7 @@ public static class LevelE7Setup
         data.petId = "";         // pet tuần lộc con chưa có trong Collection
         data.figmaFileKey = "5upArCXJAzTdmHb7Nu0BSt";
         data.figmaFrameIds = new[] { "2428:3207", "2428:3242" };
-        data.introLine = "Bọn yêu tinh tuyết khóa kho quà rồi chạy mất, xe trượt sắp lên đường!";
+        data.introLine = "The snow elves locked the gift storeroom and ran off, and the sleigh is about to leave!";
         data.introPointAt = "";
 
         // 1. Ảnh + vật trong cảnh
@@ -111,15 +111,15 @@ public static class LevelE7Setup
         // 2. Đồ
         data.items = new List<LevelItemDef>
         {
-            Item("bulb", "bóng đèn", "obj_bulb"),
-            Item("scissors", "kéo", "obj_scissors"),
-            Item("wrap_paper", "giấy gói", "obj_wrap_paper"),
-            Item("tape_measure", "thước dây", "obj_tape_measure"),
-            Item("paper_cut", "giấy gói đã cắt", "icon_paper_cut"),
-            Item("bow", "nơ đỏ", "obj_bow"),
-            Item("shovel", "xẻng", "obj_shovel"),
-            Item("silver_bell", "chuông bạc", "obj_silver_bell"),
-            Item("carrot", "cà rốt", "obj_carrot"),
+            Item("bulb", "light bulb", "obj_bulb"),
+            Item("scissors", "scissors", "obj_scissors"),
+            Item("wrap_paper", "wrapping paper", "obj_wrap_paper"),
+            Item("tape_measure", "tape measure", "obj_tape_measure"),
+            Item("paper_cut", "cut wrapping paper", "icon_paper_cut"),
+            Item("bow", "red bow", "obj_bow"),
+            Item("shovel", "shovel", "obj_shovel"),
+            Item("silver_bell", "silver bell", "obj_silver_bell"),
+            Item("carrot", "carrot", "obj_carrot"),
         };
 
         // 3. Ghép 3 món: giấy + thước dây + kéo → giấy cắt đúng cỡ (thiếu món thì chỉ có tiếng sai)
@@ -196,24 +196,24 @@ public static class LevelE7Setup
         // 4. Bước (booster Thêm 1 bước + bảng test)
         data.steps = new List<LevelStepDef>
         {
-            Step("Lấy bóng đèn", "got_bulb", "toolbox", "bulb"),
-            Step("Lắp bóng đèn (đèn nháy)", "lights_on", "socket"),
-            Step("Mở kho quà", "store_open", "lock_auto"),
-            Step("Lấy kéo", "got_scissors", "drawer", "scissors"),
-            Step("Lấy giấy gói", "got_wrap_paper", "wrap_paper"),
-            Step("Lấy thước dây", "got_tape_measure", "tape"),
-            Step("Ghép giấy cắt", "paper_cut", "recipe:0"),
-            Step("Lấy nơ", "got_bow", "bow"),
-            Step("Đặt giấy lên bàn", "paper_on", "place_paper"),
-            Step("Đặt nơ lên bàn", "bow_on", "place_bow"),
-            Step("Gói quà (mini-game)", "gift_done", "gift_auto"),
-            Step("Lấy xẻng", "got_shovel", "shovel"),
-            Step("Xúc tuyết", "dug", "dig"),
-            Step("Lấy chuông bạc", "got_silver_bell", "bell"),
-            Step("Gắn chuông lên xe", "bell_on", "bell_on"),
-            Step("Nhổ cà rốt", "got_carrot", "carrot"),
-            Step("Cho tuần lộc ăn", "fed", "feed"),
-            Step("Lên đường", "", "win"),
+            Step("Take the light bulb", "got_bulb", "toolbox", "bulb"),
+            Step("Fit the bulb (fairy lights)", "lights_on", "socket"),
+            Step("Open the gift storeroom", "store_open", "lock_auto"),
+            Step("Take the scissors", "got_scissors", "drawer", "scissors"),
+            Step("Take the wrapping paper", "got_wrap_paper", "wrap_paper"),
+            Step("Take the tape measure", "got_tape_measure", "tape"),
+            Step("Make the cut paper", "paper_cut", "recipe:0"),
+            Step("Take the bow", "got_bow", "bow"),
+            Step("Put the paper on the table", "paper_on", "place_paper"),
+            Step("Put the bow on the table", "bow_on", "place_bow"),
+            Step("Wrap the gift (mini-game)", "gift_done", "gift_auto"),
+            Step("Take the shovel", "got_shovel", "shovel"),
+            Step("Shovel the snow", "dug", "dig"),
+            Step("Take the silver bell", "got_silver_bell", "bell"),
+            Step("Hang the bell on the sleigh", "bell_on", "bell_on"),
+            Step("Pull up the carrot", "got_carrot", "carrot"),
+            Step("Feed the reindeer", "fed", "feed"),
+            Step("Set off", "", "win"),
         };
 
         EditorUtility.SetDirty(data);

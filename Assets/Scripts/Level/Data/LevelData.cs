@@ -95,7 +95,7 @@ public class LevelRecipeDef
     public string partialItem;
     public string resultItem;
     [Tooltip("Câu khi còn thiếu. {missing} = các món còn thiếu")]
-    public string partialLine = "Thêm {missing} vào nữa là xong!";
+    public string partialLine = "Add {missing} and it's done!";
     public string doneLine;
     [Tooltip("Cờ bật lên khi trộn xong")]
     public string doneFlag;

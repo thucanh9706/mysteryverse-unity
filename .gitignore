@@ -36,3 +36,6 @@ Assets/google-services.json.meta
 **/google-services*.json
 **/google-services*.json.meta
 
+
+# Android native build cache
+.utmp/

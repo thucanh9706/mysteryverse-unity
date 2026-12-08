@@ -71,7 +71,7 @@ PlayerSettings:
   androidRenderOutsideSafeArea: 1
   androidUseSwappy: 0
   androidBlitType: 0
-  androidResizeableActivity: 1
+  androidResizeableActivity: 0
   androidDefaultWindowWidth: 1920
   androidDefaultWindowHeight: 1080
   androidMinimumWindowWidth: 400
@@ -141,7 +141,8 @@ PlayerSettings:
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
   bundleVersion: 0.1.0
-  preloadedAssets: []
+  preloadedAssets:
+  - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
@@ -159,11 +160,11 @@ PlayerSettings:
   targetPixelDensity: 30
   resolutionScalingMode: 0
   resetResolutionOnWindowResize: 0
-  androidSupportedAspectRatio: 1
-  androidMaxAspectRatio: 2.4
-  androidMinAspectRatio: 1
+  androidSupportedAspectRatio: 2
+  androidMaxAspectRatio: 2.17781
+  androidMinAspectRatio: 2.1778
   applicationIdentifier:
-    Android: com.UnityTechnologies.com.unity.template.urpblank
+    Android: com.mysteryverse.curiouscases
     Standalone: com.Unity-Technologies.com.unity.template.urp-blank
     iPhone: com.Unity-Technologies.com.unity.template.urp-blank
   buildNumber:
@@ -173,7 +174,7 @@ PlayerSettings:
     tvOS: 0
   overrideDefaultApplicationIdentifier: 1
   AndroidBundleVersionCode: 1
-  AndroidMinSdkVersion: 23
+  AndroidMinSdkVersion: 24
   AndroidTargetSdkVersion: 0
   AndroidPreferredInstallLocation: 1
   aotOptions: 
@@ -288,7 +289,14 @@ PlayerSettings:
   AndroidAppBundleSizeToValidate: 150
   AndroidReportGooglePlayAppDependencies: 1
   androidSymbolsSizeThreshold: 800
-  m_BuildTargetIcons: []
+  m_BuildTargetIcons:
+  - m_BuildTarget: 
+    m_Icons:
+    - serializedVersion: 2
+      m_Icon: {fileID: 2800000, guid: ec43bc2a663d4ef498452ed8dcdb10c9, type: 3}
+      m_Width: 128
+      m_Height: 128
+      m_Kind: 0
   m_BuildTargetPlatformIcons:
   - m_BuildTarget: iPhone
     m_Icons:
@@ -390,43 +398,43 @@ PlayerSettings:
   - m_BuildTarget: Android
     m_Icons:
     - m_Textures:
-      - {fileID: 2800000, guid: ec43bc2a663d4ef498452ed8dcdb10c9, type: 3}
-      - {fileID: 2800000, guid: ec43bc2a663d4ef498452ed8dcdb10c9, type: 3}
+      - {fileID: 2800000, guid: 30e0e3ec8c095f443a3457b36fc7dfda, type: 3}
+      - {fileID: 2800000, guid: a032ea8a4adc43d4d82b6d45a83a696a, type: 3}
       m_Width: 432
       m_Height: 432
       m_Kind: 2
       m_SubKind: 
     - m_Textures:
-      - {fileID: 2800000, guid: ec43bc2a663d4ef498452ed8dcdb10c9, type: 3}
-      - {fileID: 2800000, guid: ec43bc2a663d4ef498452ed8dcdb10c9, type: 3}
+      - {fileID: 2800000, guid: 30e0e3ec8c095f443a3457b36fc7dfda, type: 3}
+      - {fileID: 2800000, guid: a032ea8a4adc43d4d82b6d45a83a696a, type: 3}
       m_Width: 324
       m_Height: 324
       m_Kind: 2
       m_SubKind: 
     - m_Textures:
-      - {fileID: 2800000, guid: ec43bc2a663d4ef498452ed8dcdb10c9, type: 3}
-      - {fileID: 2800000, guid: ec43bc2a663d4ef498452ed8dcdb10c9, type: 3}
+      - {fileID: 2800000, guid: 30e0e3ec8c095f443a3457b36fc7dfda, type: 3}
+      - {fileID: 2800000, guid: a032ea8a4adc43d4d82b6d45a83a696a, type: 3}
       m_Width: 216
       m_Height: 216
       m_Kind: 2
       m_SubKind: 
     - m_Textures:
-      - {fileID: 2800000, guid: ec43bc2a663d4ef498452ed8dcdb10c9, type: 3}
-      - {fileID: 2800000, guid: ec43bc2a663d4ef498452ed8dcdb10c9, type: 3}
+      - {fileID: 2800000, guid: 30e0e3ec8c095f443a3457b36fc7dfda, type: 3}
+      - {fileID: 2800000, guid: a032ea8a4adc43d4d82b6d45a83a696a, type: 3}
       m_Width: 162
       m_Height: 162
       m_Kind: 2
       m_SubKind: 
     - m_Textures:
-      - {fileID: 2800000, guid: ec43bc2a663d4ef498452ed8dcdb10c9, type: 3}
-      - {fileID: 2800000, guid: ec43bc2a663d4ef498452ed8dcdb10c9, type: 3}
+      - {fileID: 2800000, guid: 30e0e3ec8c095f443a3457b36fc7dfda, type: 3}
+      - {fileID: 2800000, guid: a032ea8a4adc43d4d82b6d45a83a696a, type: 3}
       m_Width: 108
       m_Height: 108
       m_Kind: 2
       m_SubKind: 
     - m_Textures:
-      - {fileID: 2800000, guid: ec43bc2a663d4ef498452ed8dcdb10c9, type: 3}
-      - {fileID: 2800000, guid: ec43bc2a663d4ef498452ed8dcdb10c9, type: 3}
+      - {fileID: 2800000, guid: 30e0e3ec8c095f443a3457b36fc7dfda, type: 3}
+      - {fileID: 2800000, guid: a032ea8a4adc43d4d82b6d45a83a696a, type: 3}
       m_Width: 81
       m_Height: 81
       m_Kind: 2
@@ -547,7 +555,10 @@ PlayerSettings:
       m_Height: 1024
       m_Kind: 0
       m_SubKind: 
-  m_BuildTargetBatching: []
+  m_BuildTargetBatching:
+  - m_BuildTarget: Android
+    m_StaticBatching: 1
+    m_DynamicBatching: 0
   m_BuildTargetShaderSettings: []
   m_BuildTargetGraphicsJobs: []
   m_BuildTargetGraphicsJobMode: []

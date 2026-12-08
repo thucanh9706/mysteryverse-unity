@@ -38,8 +38,8 @@ public class Level1Controller : LevelController
     static readonly string[] Ingredients = { "egg", "flour", "butter" };
     static readonly Dictionary<string, string> Names = new Dictionary<string, string>
     {
-        { "egg", "trứng" }, { "flour", "bột" }, { "butter", "bơ" }, { "cake_tin", "khuôn bánh" },
-        { "key", "chìa khóa" }, { "broom", "chổi" }, { "mix", "bát trộn dở" }, { "batter", "hỗn hợp bánh" }
+        { "egg", "egg" }, { "flour", "flour" }, { "butter", "butter" }, { "cake_tin", "cake tin" },
+        { "key", "key" }, { "broom", "broom" }, { "mix", "half-mixed bowl" }, { "batter", "cake batter" }
     };
 
     bool _potTipped, _doorOpen, _fridgeOpen, _ovenOpen, _tinDown, _baking, _visitedInside;
@@ -65,7 +65,7 @@ public class Level1Controller : LevelController
         doorway.interactable = false;
         butter.GetComponent<LevelClickable>().interactable = false;
         cakeResult.SetActive(false);
-        Say("Ôi, bà làm mất chìa khóa tiệm rồi! Cháu tìm giúp bà nhé?", 4f);
+        Say("Oh no, I lost the shop key! Can you help me find it, dear?", 4f);
         PointAt(pot.position);
     }
 
@@ -75,7 +75,7 @@ public class Level1Controller : LevelController
         if (index == 1 && !_visitedInside)
         {
             _visitedInside = true;
-            Say(Step == 3 ? GoalHint() + (_got.Contains("egg") ? "" : " Trứng bà để ngoài cửa đấy.") : GoalHint());
+            Say(Step == 3 ? GoalHint() + (_got.Contains("egg") ? "" : " I left the eggs outside the door.") : GoalHint());
         }
     }
 
@@ -113,12 +113,12 @@ public class Level1Controller : LevelController
                 break;
             case "key":
                 Got("key", key);
-                Say("Kéo chìa khóa vào ổ khóa nhé!");
+                Say("Drag the key onto the lock!");
                 PointDrag(() => UIToWorld(inventory.SlotOf("key") ? inventory.SlotOf("key").IconRect : inventory.slots[0].IconRect),
                           door.transform.position + new Vector3(0, -0.2f, 0));
                 break;
             case "door":
-                if (!_doorOpen) { Sfx("wrong_tap"); StartCoroutine(Shake(door.transform)); Say(Has("key") ? "Kéo chìa khóa vào ổ khóa nhé!" : "Cửa khóa rồi, cần chìa khóa cháu ạ."); }
+                if (!_doorOpen) { Sfx("wrong_tap"); StartCoroutine(Shake(door.transform)); Say(Has("key") ? "Drag the key onto the lock!" : "The door is locked, dear. We need the key."); }
                 break;
             case "doorway":
                 ShowScene(1);
@@ -131,7 +131,7 @@ public class Level1Controller : LevelController
                 if (!_fridgeOpen) StartCoroutine(OpenFridge());
                 break;
             case "cake_tin":
-                if (!_tinDown) { StartCoroutine(Shake(cakeTin)); Say("Bà với không tới… có gì dài dài khều xuống được nhỉ?"); }
+                if (!_tinDown) { StartCoroutine(Shake(cakeTin)); Say("I can't reach it… maybe something long could knock it down?"); }
                 else Got("cake_tin", cakeTin.gameObject);
                 break;
             case "oven":
@@ -162,13 +162,13 @@ public class Level1Controller : LevelController
         }
         if (target == "oven" && (item == "mix" || System.Array.IndexOf(Ingredients, item) >= 0))
         {
-            Say(item == "mix" ? "Bát còn thiếu " + MissingMix() + ", trộn đủ rồi hẵng nướng nhé!" : "Trộn bột, trứng và bơ thành hỗn hợp trước đã nhé!");
+            Say(item == "mix" ? "The bowl still needs " + MissingMix() + ". Mix everything before baking!" : "Mix the flour, eggs and butter into batter first!");
             StartCoroutine(Shake(ovenHinge));
             return true;
         }
         if (target == "oven" && System.Array.IndexOf(OvenItems, item) >= 0)
         {
-            if (!_ovenOpen) { StartCoroutine(Shake(ovenHinge)); Say("Mở cửa lò ra trước đã nào!"); return true; }
+            if (!_ovenOpen) { StartCoroutine(Shake(ovenHinge)); Say("Open the oven door first!"); return true; }
             inventory.Remove(item);
             StartCoroutine(PutInOven(item));
             return true;
@@ -191,12 +191,12 @@ public class Level1Controller : LevelController
         {
             _mixed = true;
             inventory.Replace(new[] { a, b, "mix" }, "batter");
-            Say(_got.Contains("cake_tin") ? (_ovenOpen ? "Trộn xong rồi! Cho hỗn hợp vào lò thôi." : "Trộn xong rồi! Mở lò ra rồi cho hỗn hợp vào nhé.") : "Trộn xong rồi! Giờ cần thêm cái khuôn bánh trên nóc tủ.");
+            Say(_got.Contains("cake_tin") ? (_ovenOpen ? "All mixed! Now put the batter in the oven." : "All mixed! Open the oven and put the batter in.") : "All mixed! Now we need the cake tin on top of the cupboard.");
         }
         else
         {
             inventory.Replace(new[] { a, b }, "mix");
-            Say("Thêm " + MissingMix() + " vào bát nữa là xong!");
+            Say("Add " + MissingMix() + " to the bowl and it's done!");
         }
         return true;
     }
@@ -212,14 +212,14 @@ public class Level1Controller : LevelController
     {
         _mixHintShown = true;
         yield return new WaitForSeconds(0.6f);   // chờ icon bay vào túi
-        Say("Đủ nguyên liệu rồi! Kéo bột, trứng, bơ chồng vào một ô để trộn nhé.", 4f);
+        Say("Got everything! Drag the flour, eggs and butter onto one slot to mix them.", 4f);
         var from = inventory.SlotOf("egg"); var to = inventory.SlotOf("flour");
         if (from != null && to != null) PointDragUI(from.IconRect, to.IconRect);
     }
 
     protected override void WrongUse(string item, string target)
     {
-        if (target == "grandma") { Say("Bà chưa cần cái này đâu, cháu ạ."); return; }
+        if (target == "grandma") { Say("I don't need that yet, dear."); return; }
         Say(ItemHint(item));
     }
 
@@ -227,12 +227,12 @@ public class Level1Controller : LevelController
     {
         switch (item)
         {
-            case "key": return "Chìa này để mở cửa tiệm đấy.";
-            case "broom": return "Chổi dài lắm, khều được đồ trên cao đấy!";
-            case "cake_tin": return "Cho khuôn bánh vào lò nướng nhé.";
-            case "batter": return "Cho hỗn hợp vào lò nướng nhé.";
-            case "mix": return "Kéo " + MissingMix() + " vào bát này để trộn tiếp.";
-            default: return "Kéo bột, trứng, bơ chồng vào một ô để trộn nhé.";
+            case "key": return "This key opens the shop door.";
+            case "broom": return "The broom is long enough to reach high things!";
+            case "cake_tin": return "Put the cake tin in the oven.";
+            case "batter": return "Put the batter in the oven.";
+            case "mix": return "Drag " + MissingMix() + " into this bowl to keep mixing.";
+            default: return "Drag the flour, eggs and butter onto one slot to mix them.";
         }
     }
 
@@ -240,12 +240,12 @@ public class Level1Controller : LevelController
     {
         switch (Step)
         {
-            case 1: return "Bà hay giấu chìa dưới cái gì đó gần cửa…";
-            case 2: return "Kéo chìa khóa vào ổ khóa nhé!";
-            case 3: return "Tìm giúp bà " + MissingList(Ingredients) + " nhé.";
-            case 4: return _mix.Count > 0 ? "Thêm " + MissingMix() + " vào bát nữa là xong!" : "Kéo bột, trứng, bơ chồng vào một ô để trộn nhé.";
-            case 5: return "Khuôn bánh ở trên nóc tủ, bà với không tới.";
-            default: return _ovenOpen ? MissingForOven() : "Chạm vào lò để mở cửa lò nhé.";
+            case 1: return "I usually hide the key under something near the door…";
+            case 2: return "Drag the key onto the lock!";
+            case 3: return "Please help me find the " + MissingList(Ingredients) + ".";
+            case 4: return _mix.Count > 0 ? "Add " + MissingMix() + " to the bowl and it's done!" : "Drag the flour, eggs and butter onto one slot to mix them.";
+            case 5: return "The cake tin is on top of the cupboard. I can't reach it.";
+            default: return _ovenOpen ? MissingForOven() : "Tap the oven to open its door.";
         }
     }
 
@@ -260,7 +260,7 @@ public class Level1Controller : LevelController
     {
         var miss = new List<string>();
         foreach (var i in OvenItems) if (!_inOven.Contains(i)) miss.Add(Names[i]);
-        return miss.Count == 0 ? "Bánh sắp chín rồi!" : "Lò còn thiếu: " + string.Join(", ", miss) + ".";
+        return miss.Count == 0 ? "The cake is almost ready!" : "The oven still needs: " + string.Join(", ", miss) + ".";
     }
 
     // ---------- Diễn hoạt ----------
@@ -274,7 +274,7 @@ public class Level1Controller : LevelController
         pot.GetComponent<LevelClickable>().interactable = false;
         key.GetComponent<LevelClickable>().interactable = true;
         yield return Move(key.transform, key.transform.position + new Vector3(0.2f, 0.15f, 0), 0.2f, 0.25f);
-        Say("A, chìa khóa kìa!");
+        Say("Oh, there's the key!");
         PointAt(key.transform.position);
     }
 
@@ -286,7 +286,7 @@ public class Level1Controller : LevelController
         yield return Swing(doorHinge, 0.14f, 0.5f);
         _doorOpen = true;
         doorway.interactable = true;
-        Say("Mở được rồi! Vào bếp lấy trứng, bột và bơ giúp bà.");
+        Say("It's open! Go into the kitchen and get the eggs, flour and butter for me.");
         yield return new WaitForSeconds(0.6f);
         if (currentScene == 0) PointAt(doorway.transform.position);
         yield return new WaitForSeconds(2.5f);
@@ -309,7 +309,7 @@ public class Level1Controller : LevelController
         yield return Shake(cakeTin, 0.25f, 0.1f);
         yield return Move(cakeTin, cakeTinFallTo.position, 0.45f, 0.4f);
         yield return Shake(cakeTin, 0.15f, 0.05f);
-        Say(_mixed ? "Giỏi quá! Giờ mở lò ra rồi cho hỗn hợp và khuôn vào nhé." : "Giỏi quá! Nhớ trộn bột, trứng, bơ thành hỗn hợp nhé.");
+        Say(_mixed ? "Well done! Now open the oven and put in the batter and the tin." : "Well done! Remember to mix the flour, eggs and butter into batter.");
         yield return new WaitForSeconds(0.3f);
         Got("cake_tin", cakeTin.gameObject);
     }
@@ -320,7 +320,7 @@ public class Level1Controller : LevelController
         StopHand();
         PickupSound();
         yield return Swing(ovenHinge, 0.12f, 0.4f);
-        Say("Lò mở rồi! Kéo hỗn hợp và khuôn bánh vào nhé.");
+        Say("The oven is open! Drag in the batter and the cake tin.");
     }
 
     IEnumerator PutInOven(string item)
@@ -340,7 +340,7 @@ public class Level1Controller : LevelController
         Vector3 s = ovenHinge.localScale;
         for (float k = 0; k < 1; k += Time.deltaTime / 0.3f) { ovenHinge.localScale = new Vector3(Mathf.Lerp(0.12f, 1f, k), s.y, s.z); yield return null; }
         ovenHinge.localScale = new Vector3(1, s.y, s.z);
-        Say("Nướng bánh nào…", 2f);
+        Say("Time to bake…", 2f);
         // lửa sáng
         Color baseCol = ovenDoor.color;
         for (float k = 0; k < 1.6f; k += Time.deltaTime)
@@ -354,7 +354,7 @@ public class Level1Controller : LevelController
         yield return PopAppear(cakeResult.transform, 0.4f);
         Sfx("reward_claim");
         for (int i = 0; i < celebrators.Length; i++) StartCoroutine(Celebrate(celebrators[i], i * 0.12f));
-        Say("Thơm quá! Cảm ơn cháu nhiều nhé!", 4f);
+        Say("Smells wonderful! Thank you so much, dear!", 4f);
         Win();
     }
 

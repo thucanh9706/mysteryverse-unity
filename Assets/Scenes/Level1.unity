@@ -5199,11 +5199,11 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 39a0a339309c96347944988be6a39025, type: 3}
+    m_Font: {fileID: 12800000, guid: 13520db1515ce4e46a7022643723e88c, type: 3}
     m_FontSize: 34
     m_FontStyle: 0
     m_BestFit: 1
-    m_MinSize: 20
+    m_MinSize: 22
     m_MaxSize: 34
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -5851,6 +5851,7 @@ MonoBehaviour:
   - prefKey: vibration
     button: {fileID: 660534215}
     image: {fileID: 660534216}
+  supportUrl: https://www.facebook.com/thucanh.tranmai/?locale=vi_VN
 --- !u!114 &1118924809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6921,12 +6922,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 39a0a339309c96347944988be6a39025, type: 3}
+    m_Font: {fileID: 12800000, guid: 13520db1515ce4e46a7022643723e88c, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 20
+    m_MaxSize: 30
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -8358,7 +8359,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 1850, y: 850}
+  m_ReferenceResolution: {x: 1825, y: 838}
   m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 1
   m_PhysicalUnit: 3
@@ -10442,10 +10443,12 @@ MonoBehaviour:
   voiceSfx: {fileID: 8300000, guid: f023e92f5200cb841a8f065f54ec3701, type: 3}
   voicePitch: 1.05
   typeSpeed: 38
+  useFmodVoice: 0
+  fmodVoiceEvent: event:/SFX/Voice
   rewardCoins: 35
   levelId: level_1
   petId: 
-  characterId: mushroom
+  characterId: 
   hand: {fileID: 1362193786}
   uiHand: {fileID: 1014504145}
   skipCost: 10

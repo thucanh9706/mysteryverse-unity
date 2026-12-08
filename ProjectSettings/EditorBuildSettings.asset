@@ -11,7 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Home.unity
     guid: 9339e76a661a09b49b7a411701499bb6
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
@@ -20,7 +20,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level3.unity
     guid: 06b2acbcdafea2f4185a0bba922f7062
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/LevelE7.unity
     guid: 4fff3a13a61fec64387dbfb76705d416
   m_configObjects:

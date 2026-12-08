@@ -349,6 +349,8 @@ public class FigmaLevelImporter : EditorWindow
                     body.transform.SetParent(go.transform, false);
                     body.transform.position = World(r.center.x, r.yMax - size.y / 2f);
                     sr = body.AddComponent<SpriteRenderer>();
+                    // Figma lật ngang thám tử (nhìn sang phải); ảnh xuất ra không giữ phép lật
+                    if (d.layer == "npc_detective") sr.flipX = true;
                     break;
                 }
             default:

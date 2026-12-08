@@ -116,7 +116,7 @@ public abstract class LevelController : MonoBehaviour
         foreach (var p in new[] { winPopup, losePopup, pausePopup, toast, bubble }) if (p) p.SetActive(false);
         if (boosterTime) boosterTime.onClick.AddListener(UseTimeBooster);
         if (boosterStep) boosterStep.onClick.AddListener(UseStepBooster);
-        if (boosterLocked) boosterLocked.onClick.AddListener(() => Toast("Mở khóa Gợi ý ở màn 3"));
+        if (boosterLocked) boosterLocked.onClick.AddListener(() => Toast("Hint unlocks at Level 3"));
         PlayerInventory.Changed += RefreshBoosters;
     }
 
@@ -236,10 +236,10 @@ public abstract class LevelController : MonoBehaviour
     void UseTimeBooster()
     {
         if (finished || paused) return;
-        if (!PlayerInventory.UseItem(PlayerInventory.Time)) { Toast("Hết booster Thêm 30 giây"); return; }
+        if (!PlayerInventory.UseItem(PlayerInventory.Time)) { Toast("No +30 seconds boosters left"); return; }
         AddTime(30);
         PickupSound();
-        Toast("+30 giây");
+        Toast("+30 seconds");
         _boostersUsed++;
         GameAnalytics.BoosterUsed(levelId, PlayerInventory.Time);
     }
@@ -247,7 +247,7 @@ public abstract class LevelController : MonoBehaviour
     void UseStepBooster()
     {
         if (finished || paused) return;
-        if (PlayerInventory.GetItem(PlayerInventory.Step) <= 0) { Toast("Hết booster Thêm 1 bước"); return; }
+        if (PlayerInventory.GetItem(PlayerInventory.Step) <= 0) { Toast("No +1 step boosters left"); return; }
         if (AutoSolveStep())
         {
             PlayerInventory.UseItem(PlayerInventory.Step);
@@ -538,6 +538,7 @@ public abstract class LevelController : MonoBehaviour
 
     IEnumerator WinRoutine()
     {
+        LevelLauncher.MarkCompleted(SceneManager.GetActiveScene().name);
         yield return new WaitForSeconds(rewardCoins > 0 ? 2.0f : 0.2f);
         Coins += rewardCoins;
         if (_skipped) GameAnalytics.LevelSkip(levelId);
@@ -615,7 +616,7 @@ public abstract class LevelController : MonoBehaviour
         if (losePopup) losePopup.SetActive(false);
         finished = false;
         AddTime(seconds);
-        Toast("+" + Mathf.RoundToInt(seconds) + " giây");
+        Toast("+" + Mathf.RoundToInt(seconds) + " seconds");
     }
 
     // ---------- Test thắng / thua (LevelDebugTester, menu Tools > Test) ----------
@@ -631,7 +632,7 @@ public abstract class LevelController : MonoBehaviour
     public void ContinueAfterLose()
     {
         // Thêm 30 giây để chơi tiếp (dùng booster nếu có)
-        if (!PlayerInventory.UseItem(PlayerInventory.Time)) { Toast("Hết booster Thêm 30 giây"); return; }
+        if (!PlayerInventory.UseItem(PlayerInventory.Time)) { Toast("No +30 seconds boosters left"); return; }
         _continues++;
         GameAnalytics.LevelContinue(levelId, "booster");
         losePopup.SetActive(false);
@@ -643,7 +644,7 @@ public abstract class LevelController : MonoBehaviour
     public void SkipLevel()
     {
         if (finished) return;
-        if (Gems < skipCost) { Toast("Không đủ kim cương"); return; }
+        if (Gems < skipCost) { Toast("Not enough gems"); return; }
         Gems -= skipCost;
         _skipped = true;
         GameAnalytics.SpendCurrency("gem", skipCost, "skip_level");

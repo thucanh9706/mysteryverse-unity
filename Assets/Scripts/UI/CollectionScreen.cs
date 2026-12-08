@@ -12,6 +12,8 @@ public class CollectionScreen : MonoBehaviour
     public class Entry
     {
         public string id;
+        [Tooltip("Tên hiện trên bảng tên (vd Peter, Miu, Level 1)")]
+        public string displayName;
         public Sprite icon;          // ảnh trong ô
         public Sprite detail;        // ảnh lớn bên trái (để trống = dùng icon)
         [TextArea] public string description;
@@ -50,6 +52,8 @@ public class CollectionScreen : MonoBehaviour
     public Sprite borderSelected;
     public Image detailImage;
     public Text description;
+    [Tooltip("Chữ tên trên bảng tên (dưới ảnh lớn)")]
+    public Text nameLabel;
     public Text pageLabel;
     public Button prevButton;
     public Button nextButton;
@@ -191,6 +195,7 @@ public class CollectionScreen : MonoBehaviour
                 if (sel.detailRect.width > 0) PlaceFigma(detailImage.rectTransform, sel.detailRect);
             }
             if (description != null) description.text = sel.description;
+            if (nameLabel != null) nameLabel.text = sel.displayName ?? "";
         }
         if (standingMat != null) standingMat.SetActive(!Cur.stampStyle);
         if (bookImage != null && bookNoTabs != null && bookDefault != null) bookImage.sprite = Cur.stampStyle ? bookNoTabs : bookDefault;

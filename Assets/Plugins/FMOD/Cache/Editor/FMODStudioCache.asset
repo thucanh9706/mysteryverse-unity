@@ -1,25 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-7281414268266014989
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Music.bank
-  m_EditorClassIdentifier: 
-  Path: D:/MysteryFMOD/Mystery/Build/Desktop/Music.bank
-  Name: Music
-  StudioPath: bank:/Music
-  lastModified: 639323574593114746
-  FileSizes:
-  - Name: Desktop
-    Value: 1202976
-  Exists: 1
 --- !u!114 &-6741537960389596136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39,7 +19,7 @@ MonoBehaviour:
     Data3: 126250147
     Data4: 339331118
   Banks:
-  - {fileID: -7281414268266014989}
+  - {fileID: -3961800542843532926}
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
@@ -47,7 +27,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 171829
---- !u!114 &-330779099676840790
+--- !u!114 &-5068439990704632449
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -59,13 +39,59 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
   m_Name: bank:/Master.strings.bank
   m_EditorClassIdentifier: 
-  Path: D:/MysteryFMOD/Mystery/Build/Desktop/Master.strings.bank
+  Path: D:/MysteryFMOD/Mystery/Build/Mobile/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639323574592936690
+  lastModified: 639323744860887177
   FileSizes:
   - Name: Desktop
     Value: 870
+  - Name: Mobile
+    Value: 870
+  Exists: 1
+--- !u!114 &-4813450880373349059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: 
+  Path: D:/MysteryFMOD/Mystery/Build/Mobile/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639323744860876816
+  FileSizes:
+  - Name: Desktop
+    Value: 19552
+  - Name: Mobile
+    Value: 24512
+  Exists: 1
+--- !u!114 &-3961800542843532926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Music.bank
+  m_EditorClassIdentifier: 
+  Path: D:/MysteryFMOD/Mystery/Build/Mobile/Music.bank
+  Name: Music
+  StudioPath: bank:/Music
+  lastModified: 639323744874863028
+  FileSizes:
+  - Name: Desktop
+    Value: 1202976
+  - Name: Mobile
+    Value: 2484608
   Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -80,42 +106,24 @@ MonoBehaviour:
   m_Name: FMODStudioCache
   m_EditorClassIdentifier: 
   EditorBanks:
-  - {fileID: -330779099676840790}
-  - {fileID: 3793082566764278404}
-  - {fileID: -7281414268266014989}
+  - {fileID: -5068439990704632449}
+  - {fileID: -4813450880373349059}
+  - {fileID: -3961800542843532926}
   EditorEvents:
   - {fileID: -6741537960389596136}
   - {fileID: 4875019532568991742}
   EditorParameters: []
   MasterBanks:
-  - {fileID: 3793082566764278404}
+  - {fileID: -4813450880373349059}
   StringsBanks:
-  - {fileID: -330779099676840790}
+  - {fileID: -5068439990704632449}
   cacheVersion: 131861
-  cacheTime: 639323574593114746
+  cacheTime: 639323744874863028
   SerializableEventsDict:
   - key: event:/Music/Home
     index: 0
---- !u!114 &3793082566764278404
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.bank
-  m_EditorClassIdentifier: 
-  Path: D:/MysteryFMOD/Mystery/Build/Desktop/Master.bank
-  Name: Master
-  StudioPath: bank:/Master
-  lastModified: 639323574592926683
-  FileSizes:
-  - Name: Desktop
-    Value: 19552
-  Exists: 1
+  - key: event:/SFX/Voice
+    index: 1
 --- !u!114 &4875019532568991742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135,7 +143,7 @@ MonoBehaviour:
     Data3: 2011674303
     Data4: 1125164223
   Banks:
-  - {fileID: 3793082566764278404}
+  - {fileID: -4813450880373349059}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1

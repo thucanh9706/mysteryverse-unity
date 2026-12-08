@@ -35,6 +35,7 @@ public static class PopupBuilder
         canvas.sortingOrder = 300;
         var scaler = layer.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
         scaler.referenceResolution = new Vector2(FW, FH);
         scaler.matchWidthOrHeight = 0f;
 

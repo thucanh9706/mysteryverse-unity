@@ -98,7 +98,7 @@ public class LoseScreen : MonoBehaviour
     void BuyTime()
     {
         if (_busy || _ctrl == null) return;
-        if (LevelController.Gems < gemCost) { _ctrl.Toast("Không đủ kim cương"); return; }
+        if (LevelController.Gems < gemCost) { _ctrl.Toast("Not enough gems"); return; }
         LevelController.Gems -= gemCost;
         GameAnalytics.SpendCurrency("gem", gemCost, "continue_time");
         GameAnalytics.LevelContinue(_ctrl.levelId, "gem");
@@ -115,7 +115,7 @@ public class LoseScreen : MonoBehaviour
             _busy = false;
             if (this == null) return;
             if (ok) { GameAnalytics.LevelContinue(_ctrl.levelId, "ad"); _ctrl.ContinueWithTime(adSeconds); }
-            else _ctrl.Toast("Chưa có quảng cáo, thử lại sau nhé");
+            else _ctrl.Toast("No ad available, please try again later");
         });
     }
 

@@ -24,8 +24,8 @@ MonoBehaviour:
   figmaFrameIds:
   - 2428:3207
   - 2428:3242
-  introLine: "B\u1ECDn y\xEAu tinh tuy\u1EBFt kh\xF3a kho qu\xE0 r\u1ED3i ch\u1EA1y
-    m\u1EA5t, xe tr\u01B0\u1EE3t s\u1EAFp l\xEAn \u0111\u01B0\u1EDDng!"
+  introLine: The snow elves locked the gift storeroom and ran off, and the sleigh
+    is about to leave!
   introPointAt: 
   objects:
   - layer: bg_workshop
@@ -525,39 +525,39 @@ MonoBehaviour:
     hingeRight: 0
   items:
   - id: bulb
-    displayName: "b\xF3ng \u0111\xE8n"
+    displayName: light bulb
     icon: {fileID: 21300000, guid: b60333bca78b7fc4b9db9f57d872efd2, type: 3}
     hint: 
   - id: scissors
-    displayName: "k\xE9o"
+    displayName: scissors
     icon: {fileID: 21300000, guid: 5b6aa7dccffea754088b5e6dc539b9c3, type: 3}
     hint: 
   - id: wrap_paper
-    displayName: "gi\u1EA5y g\xF3i"
+    displayName: wrapping paper
     icon: {fileID: 21300000, guid: 59d3e9c82b551ad43b1850699c97927c, type: 3}
     hint: 
   - id: tape_measure
-    displayName: "th\u01B0\u1EDBc d\xE2y"
+    displayName: tape measure
     icon: {fileID: 21300000, guid: 3a41d77b1c48d6346ae54521af0db42b, type: 3}
     hint: 
   - id: paper_cut
-    displayName: "gi\u1EA5y g\xF3i \u0111\xE3 c\u1EAFt"
+    displayName: cut wrapping paper
     icon: {fileID: 21300000, guid: 7d85ae602216e8646b170c2706bfdac8, type: 3}
     hint: 
   - id: bow
-    displayName: "n\u01A1 \u0111\u1ECF"
+    displayName: red bow
     icon: {fileID: 21300000, guid: 570c8c18a59064f4d8b6defa7fdb5954, type: 3}
     hint: 
   - id: shovel
-    displayName: "x\u1EBBng"
+    displayName: shovel
     icon: {fileID: 21300000, guid: 072542d6116aa924ab8277308d725583, type: 3}
     hint: 
   - id: silver_bell
-    displayName: "chu\xF4ng b\u1EA1c"
+    displayName: silver bell
     icon: {fileID: 21300000, guid: 0570f7a1b32f72c4d93ec3c77256be9c, type: 3}
     hint: 
   - id: carrot
-    displayName: "c\xE0 r\u1ED1t"
+    displayName: carrot
     icon: {fileID: 21300000, guid: 52d74da656dbfef4681997d21fad6e5b, type: 3}
     hint: 
   recipes:
@@ -1150,94 +1150,94 @@ MonoBehaviour:
       value: 
       number: 0
   steps:
-  - name: "L\u1EA5y b\xF3ng \u0111\xE8n"
+  - name: Take the light bulb
     doneFlag: got_bulb
     hint: 
     autoRules:
     - toolbox
     - bulb
-  - name: "L\u1EAFp b\xF3ng \u0111\xE8n (\u0111\xE8n nh\xE1y)"
+  - name: Fit the bulb (fairy lights)
     doneFlag: lights_on
     hint: 
     autoRules:
     - socket
-  - name: "M\u1EDF kho qu\xE0"
+  - name: Open the gift storeroom
     doneFlag: store_open
     hint: 
     autoRules:
     - lock_auto
-  - name: "L\u1EA5y k\xE9o"
+  - name: Take the scissors
     doneFlag: got_scissors
     hint: 
     autoRules:
     - drawer
     - scissors
-  - name: "L\u1EA5y gi\u1EA5y g\xF3i"
+  - name: Take the wrapping paper
     doneFlag: got_wrap_paper
     hint: 
     autoRules:
     - wrap_paper
-  - name: "L\u1EA5y th\u01B0\u1EDBc d\xE2y"
+  - name: Take the tape measure
     doneFlag: got_tape_measure
     hint: 
     autoRules:
     - tape
-  - name: "Gh\xE9p gi\u1EA5y c\u1EAFt"
+  - name: Make the cut paper
     doneFlag: paper_cut
     hint: 
     autoRules:
     - recipe:0
-  - name: "L\u1EA5y n\u01A1"
+  - name: Take the bow
     doneFlag: got_bow
     hint: 
     autoRules:
     - bow
-  - name: "\u0110\u1EB7t gi\u1EA5y l\xEAn b\xE0n"
+  - name: Put the paper on the table
     doneFlag: paper_on
     hint: 
     autoRules:
     - place_paper
-  - name: "\u0110\u1EB7t n\u01A1 l\xEAn b\xE0n"
+  - name: Put the bow on the table
     doneFlag: bow_on
     hint: 
     autoRules:
     - place_bow
-  - name: "G\xF3i qu\xE0 (mini-game)"
+  - name: Wrap the gift (mini-game)
     doneFlag: gift_done
     hint: 
     autoRules:
     - gift_auto
-  - name: "L\u1EA5y x\u1EBBng"
+  - name: Take the shovel
     doneFlag: got_shovel
     hint: 
     autoRules:
     - shovel
-  - name: "X\xFAc tuy\u1EBFt"
+  - name: Shovel the snow
     doneFlag: dug
     hint: 
     autoRules:
     - dig
-  - name: "L\u1EA5y chu\xF4ng b\u1EA1c"
+  - name: Take the silver bell
     doneFlag: got_silver_bell
     hint: 
     autoRules:
     - bell
-  - name: "G\u1EAFn chu\xF4ng l\xEAn xe"
+  - name: Hang the bell on the sleigh
     doneFlag: bell_on
     hint: 
     autoRules:
     - bell_on
-  - name: "Nh\u1ED5 c\xE0 r\u1ED1t"
+  - name: Pull up the carrot
     doneFlag: got_carrot
     hint: 
     autoRules:
     - carrot
-  - name: "Cho tu\u1EA7n l\u1ED9c \u0103n"
+  - name: Feed the reindeer
     doneFlag: fed
     hint: 
     autoRules:
     - feed
-  - name: "L\xEAn \u0111\u01B0\u1EDDng"
+  - name: Set off
     doneFlag: 
     hint: 
     autoRules:

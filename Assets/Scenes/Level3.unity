@@ -158,12 +158,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 39a0a339309c96347944988be6a39025, type: 3}
+    m_Font: {fileID: 12800000, guid: 13520db1515ce4e46a7022643723e88c, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 20
+    m_MaxSize: 30
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -2271,6 +2271,7 @@ MonoBehaviour:
   - prefKey: vibration
     button: {fileID: 1235912684}
     image: {fileID: 1235912685}
+  supportUrl: https://www.facebook.com/thucanh.tranmai/?locale=vi_VN
 --- !u!114 &470496329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3411,11 +3412,11 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 39a0a339309c96347944988be6a39025, type: 3}
+    m_Font: {fileID: 12800000, guid: 13520db1515ce4e46a7022643723e88c, type: 3}
     m_FontSize: 34
     m_FontStyle: 0
     m_BestFit: 1
-    m_MinSize: 20
+    m_MinSize: 22
     m_MaxSize: 34
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -4794,7 +4795,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 1850, y: 850}
+  m_ReferenceResolution: {x: 1825, y: 838}
   m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 1
   m_PhysicalUnit: 3
@@ -8112,7 +8113,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 4af1d7b9c191b184fa8f564d95083b6b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f7a4e42a2fd22dc478f6c4c66d65e1c7, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -9912,7 +9913,7 @@ SpriteRenderer:
   m_SortingOrder: 26
   m_Sprite: {fileID: 21300000, guid: d2c0bce99945962418c121d9ea10e4e0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 6.25, y: 9.43}
