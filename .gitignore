@@ -1,0 +1,38 @@
+# Unity generated files
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]serSettings/
+.vs/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.log
+UpgradeLog.htm
+
+# Local package caches and captures
+Assets/GeneratedLocalRepo/
+Assets/Screenshots/
+GooglePackages/
+Captures/
+
+# Local Firebase app configuration
+Assets/google-services.json
+Assets/google-services.json.meta
+
+# Firebase config contains project-specific API identifiers
+**/google-services*.json
+**/google-services*.json.meta
+
